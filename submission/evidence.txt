@@ -1,0 +1,45 @@
+# Day16 evidence - AWS Terraform - LAB_NAME=day16-2a202603753-tf - Region=us-east-1 - 2026-11-30T16:47:37Z
+
+## CP1 deploy-tf v1
+Outputs:
+
+ecs_cluster = "day16-2a202603753-tf"
+log_group = "/ecs/day16-2a202603753-tf"
+repository_url = "<ACCOUNT>.dkr.ecr.us-east-1.amazonaws.com/day16-2a202603753-tf"
+Login Succeeded
+#0 building with "desktop-linux" instance using docker driver
+--
+Outputs:
+
+ecs_cluster = "day16-2a202603753-tf"
+log_group = "/ecs/day16-2a202603753-tf"
+repository_url = "<ACCOUNT>.dkr.ecr.us-east-1.amazonaws.com/day16-2a202603753-tf"
+task_definition = "arn:aws:ecs:us-east-1:<ACCOUNT>:task-definition/day16-2a202603753-tf:1"
+Deployed v1 (sha256:a1ae4ec72e9943f8d1eb5d0ce833f204890e798cab244e6b7f4611fda0663e76). Run aws/lab.sh endpoint to get the task URL.
+Deployed v1 (sha256:a1ae4ec72e9943f8d1eb5d0ce833f204890e798cab244e6b7f4611fda0663e76). Run aws/lab.sh endpoint to get the task URL.
+
+## CP2 verify
+DAY16_SMOKE {"status": "ok", "version": "v1", "model": "gemini-3.1-flash-lite", "provider": "gemini", "request_id": "44323e8e674a473881915d250c1fa770", "reply": "Theo ghi chú Day 16, các bước triển khai chatbot trên AWS bao gồm:\n\n1.  **Lưu trữ:** Đẩy image của chatbot lên **Amazon ECR**.\n2.  **Lập lịch:** Sử dụng **Amazon ECS** để quản lý và lập lịch chạy dịch vụ.\n3.  **Tính toán:** Sử dụng **AWS Fargate** để cung cấp môi trường chạy mà không cần quản lý máy chủ.\n4.  **Giám sát:** Cấu hình **Amazon CloudWatch** để thu thập và theo dõi nhật ký (logs) của chatbot."}
+
+## CP3 logs (chat_ok)
+2026-11-30T16:47:21.980000+00:00 ecs/chatbot/2d31ee046a754b0e922f9611aab9c9a7 INFO:     chat_ok request_id=44323e8e674a473881915d250c1fa770 version=v1 latency_ms=7245 tool_calls=1
+
+## L4 v2 (release)
+Deployed v2 (sha256:a1ae4ec72e9943f8d1eb5d0ce833f204890e798cab244e6b7f4611fda0663e76). Run aws/lab.sh endpoint to get the task URL.
+DAY16_SMOKE {"status": "ok", "version": "v2", "model": "gemini-3.1-flash-lite", "provider": "gemini", "request_id": "644c877a50d1445eaac378bad197ca7c", ...}
+2026-11-30T17:32:33.817000+00:00 ecs/chatbot/be4068b6fd1b4991a993494bcf69972d INFO:     chat_ok request_id=644c877a50d1445eaac378bad197ca7c version=v2 latency_ms=2799 tool_calls=2
+
+## L4 v1 (rollback)
+Deployed v1 (sha256:a1ae4ec72e9943f8d1eb5d0ce833f204890e798cab244e6b7f4611fda0663e76). Run aws/lab.sh endpoint to get the task URL.
+DAY16_SMOKE {"status": "ok", "version": "v1", "model": "gemini-3.1-flash-lite", "provider": "gemini", "request_id": "acb92691328d425bb512b09cea9c2dd7", ...}
+2026-11-30T17:35:12.279000+00:00 ecs/chatbot/baab5fb9d55b4a968a4f1b7b7b906030 INFO:     chat_ok request_id=acb92691328d425bb512b09cea9c2dd7 version=v1 latency_ms=12724 tool_calls=1
+
+## CP4 cleanup
+
+Destroy complete! Resources: 18 destroyed.
+cleanup_ok lab=day16-2a202603753-tf
+{
+    "ARN": "arn:aws:secretsmanager:us-east-1:<ACCOUNT>:secret:day16/day16-2a202603753-tf/llm-api-key/gemini-46eTb4",
+    "Name": "day16/day16-2a202603753-tf/llm-api-key/gemini",
+    "DeletionDate": "2026-12-31T01:36:28.263000+07:00"
+}
